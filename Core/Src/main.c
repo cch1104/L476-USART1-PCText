@@ -97,7 +97,8 @@ int main(void)
   MX_GPIO_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
-
+  int Count =0;
+  char buff[40];
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -108,6 +109,10 @@ int main(void)
   HAL_UART_Transmit(&huart2, (uint8_t*) Text2Display, strlen(Text2Display), HAL_MAX_DELAY);
   while (1)
   {
+	  sprintf(buff, "%i \n\r", Count);
+	  HAL_UART_Transmit(&huart2, (uint8_t*) buff, strlen(buff), HAL_MAX_DELAY);
+	  Count++;
+	  HAL_Delay(1000);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
